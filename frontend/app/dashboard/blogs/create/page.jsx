@@ -29,12 +29,16 @@ export default function CreateBlogPage() {
     setSubmitting(true);
     try {
       await createBlog(form);
-      router.push("/dashboard/blogs");
     } catch (err) {
       setError(getErrorMessage(err, "Could not publish blog"));
       setSubmitting(false);
       submittingRef.current = false;
+      return;
     }
+
+    submittingRef.current = false;
+    setSubmitting(false);
+    router.push("/dashboard/blogs");
   };
 
   return (
